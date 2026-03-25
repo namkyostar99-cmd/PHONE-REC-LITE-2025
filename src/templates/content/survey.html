@@ -1,0 +1,155 @@
+{% extends "layout.html" %}
+{% block title %}설문 — PhoneMatch 2025{% endblock %}
+{% block content %}
+<section class="survey-section">
+  <div class="survey-container">
+    <div class="survey-header">
+      <h1 class="survey-title">고객 정보 입력</h1>
+      <p class="survey-sub">4가지 항목을 선택해 주세요</p>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+      <div class="progress-text"><span id="progressText">0</span> / 4 완료</div>
+    </div>
+
+    <form class="survey-form" action="/result" method="GET" id="surveyForm">
+
+      <!-- Q1. 예산 -->
+      <div class="question-card" data-q="budget">
+        <div class="q-label">
+          <span class="q-num">Q1</span>
+          <span class="q-text">고객의 예산은 얼마인가요?</span>
+        </div>
+        <div class="option-grid">
+          <label class="opt-card"><input type="radio" name="budget" value="274000" required>
+            <span class="opt-inner"><span class="opt-icon">💰</span><span class="opt-title">~200 USD</span><span class="opt-desc">약 27만원 · 보급형</span></span></label>
+          <label class="opt-card"><input type="radio" name="budget" value="548000">
+            <span class="opt-inner"><span class="opt-icon">💳</span><span class="opt-title">~400 USD</span><span class="opt-desc">약 55만원 · 실속형</span></span></label>
+          <label class="opt-card"><input type="radio" name="budget" value="822000">
+            <span class="opt-inner"><span class="opt-icon">📱</span><span class="opt-title">~600 USD</span><span class="opt-desc">약 82만원 · 미드레인지</span></span></label>
+          <label class="opt-card"><input type="radio" name="budget" value="1096000">
+            <span class="opt-inner"><span class="opt-icon">⭐</span><span class="opt-title">~800 USD</span><span class="opt-desc">약 110만원 · 프리미엄</span></span></label>
+          <label class="opt-card"><input type="radio" name="budget" value="1370000">
+            <span class="opt-inner"><span class="opt-icon">👑</span><span class="opt-title">~1000 USD</span><span class="opt-desc">약 137만원 · 플래그십</span></span></label>
+          <label class="opt-card"><input type="radio" name="budget" value="9999999">
+            <span class="opt-inner"><span class="opt-icon">💎</span><span class="opt-title">제한 없음</span><span class="opt-desc">최고 사양 우선</span></span></label>
+        </div>
+      </div>
+
+      <!-- Q2. 주요 용도 -->
+      <div class="question-card" data-q="usage">
+        <div class="q-label">
+          <span class="q-num">Q2</span>
+          <span class="q-text">주요 사용 목적은 무엇인가요?</span>
+        </div>
+        <div class="option-grid">
+          <label class="opt-card"><input type="radio" name="usage" value="daily" required>
+            <span class="opt-inner"><span class="opt-icon">☀️</span><span class="opt-title">일상·SNS</span><span class="opt-desc">카카오, 유튜브, 인스타</span></span></label>
+          <label class="opt-card"><input type="radio" name="usage" value="photo">
+            <span class="opt-inner"><span class="opt-icon">📸</span><span class="opt-title">사진·영상</span><span class="opt-desc">카메라 퀄리티 최우선</span></span></label>
+          <label class="opt-card"><input type="radio" name="usage" value="gaming">
+            <span class="opt-inner"><span class="opt-icon">🎮</span><span class="opt-title">게임</span><span class="opt-desc">고사양 게임, 성능 우선</span></span></label>
+          <label class="opt-card"><input type="radio" name="usage" value="business">
+            <span class="opt-inner"><span class="opt-icon">💼</span><span class="opt-title">업무·비즈니스</span><span class="opt-desc">문서, 멀티태스킹</span></span></label>
+          <label class="opt-card"><input type="radio" name="usage" value="first">
+            <span class="opt-inner"><span class="opt-icon">🌱</span><span class="opt-title">첫 스마트폰</span><span class="opt-desc">쉽고 간단하게</span></span></label>
+          <label class="opt-card"><input type="radio" name="usage" value="sns">
+            <span class="opt-inner"><span class="opt-icon">✨</span><span class="opt-title">패션·개성</span><span class="opt-desc">디자인, 소형폰</span></span></label>
+        </div>
+      </div>
+
+      <!-- Q3. 우선순위 기능 (1/2/3순위) -->
+      <div class="question-card priority-card" data-q="priority">
+        <div class="q-label">
+          <span class="q-num">Q3</span>
+          <span class="q-text">중요 기능 우선순위를 선택해 주세요</span>
+          <span class="q-hint-badge">최대 3개 순위 지정</span>
+        </div>
+
+        <div class="rank-legend">
+          <span class="rank-badge r1">1순위</span>
+          <span class="rank-badge r2">2순위</span>
+          <span class="rank-badge r3">3순위</span>
+          <span class="rank-reset-btn" id="rankResetBtn">초기화</span>
+        </div>
+
+        <div class="rank-grid" id="rankGrid">
+          {% set features = [
+            ('camera',      '📷', '카메라',     '화질, 야간 촬영'),
+            ('battery',     '🔋', '배터리',     '오래가는 배터리'),
+            ('performance', '⚡', '성능',       '빠른 속도, AP'),
+            ('display',     '🖥️', '디스플레이', '화질, 화면 크기'),
+            ('portability', '👜', '휴대성',     '가볍고 작은 기기'),
+            ('balanced',    '⚖️', '균형',       '전반적으로 고루'),
+          ] %}
+          {% for feat_id, icon, title, desc in features %}
+          <div class="rank-item" data-feature="{{ feat_id }}" id="ri-{{ feat_id }}">
+            <div class="rank-item-inner">
+              <span class="ri-icon">{{ icon }}</span>
+              <span class="ri-title">{{ title }}</span>
+              <span class="ri-desc">{{ desc }}</span>
+              <span class="ri-badge"></span>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- 숨김 input: rank1, rank2, rank3 -->
+        <input type="hidden" name="rank1" id="rank1Input" value="">
+        <input type="hidden" name="rank2" id="rank2Input" value="">
+        <input type="hidden" name="rank3" id="rank3Input" value="">
+        <p class="rank-status" id="rankStatus">기능을 클릭해 1순위부터 순서대로 선택하세요</p>
+      </div>
+
+      <!-- Q4. OS + 브랜드 -->
+      <div class="question-card" data-q="brand">
+        <div class="q-label">
+          <span class="q-num">Q4</span>
+          <span class="q-text">OS / 브랜드 선호가 있나요?</span>
+          <span class="q-hint-badge">복수 선택 가능</span>
+        </div>
+
+        <!-- OS (라디오) -->
+        <div class="sub-label">운영체제</div>
+        <div class="option-grid os-grid">
+          <label class="opt-card"><input type="radio" name="os_pref" value="Android" required>
+            <span class="opt-inner"><span class="opt-icon">🤖</span><span class="opt-title">Android</span><span class="opt-desc">삼성, 구글 등</span></span></label>
+          <label class="opt-card"><input type="radio" name="os_pref" value="iOS">
+            <span class="opt-inner"><span class="opt-icon">🍎</span><span class="opt-title">iOS</span><span class="opt-desc">Apple iPhone</span></span></label>
+          <label class="opt-card"><input type="radio" name="os_pref" value="any">
+            <span class="opt-inner"><span class="opt-icon">🔀</span><span class="opt-title">상관없음</span></span></label>
+        </div>
+
+        <!-- 브랜드 (체크박스, 복수 선택) -->
+        <div class="sub-label" style="margin-top:20px">브랜드 선호 <span class="sub-hint">(선택 안 하면 전체 대상)</span></div>
+        <div class="brand-checkbox-grid">
+          {% set brand_icons = {
+            'Apple':'🍎','Samsung':'🔷','Google':'🔵','Xiaomi':'🟠','OnePlus':'🔴',
+            'Oppo':'🟢','Vivo':'🟡','Motorola':'〽️','Realme':'🌊','Honor':'🏅',
+            'Huawei':'🔶','POCO':'🔸','Infinix':'🟣','Tecno':'🔹','Lenovo':'💙'
+          } %}
+          {% for brand in brands %}
+          <label class="brand-chip-label">
+            <input type="checkbox" name="brand_pref" value="{{ brand }}" class="brand-cb">
+            <span class="brand-chip">
+              <span class="bchip-icon">{{ brand_icons.get(brand, '📱') }}</span>
+              <span class="bchip-name">{{ brand }}</span>
+              <span class="bchip-check">✓</span>
+            </span>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="submit-area">
+        <button type="submit" class="btn-submit" id="submitBtn" disabled>
+          <span>추천 결과 보기</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <p class="submit-hint" id="submitHint">모든 항목을 선택해 주세요</p>
+      </div>
+
+    </form>
+  </div>
+</section>
+{% endblock %}

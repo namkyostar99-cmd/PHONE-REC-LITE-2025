@@ -1,0 +1,73 @@
+{% extends "layout.html" %}
+{% block title %}PhoneMatch — 스마트폰 추천 시스템{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">대리점 전용 AI 추천</div>
+    <h1 class="hero-title">
+      고객에게 딱 맞는<br>
+      <em>스마트폰</em>을<br>
+      30초 만에 찾아드립니다
+    </h1>
+    <p class="hero-sub">
+      예산·용도·선호 OS를 입력하면<br>
+      최적 기기 상위 3개를 즉시 추천합니다.
+    </p>
+    <a href="/survey" class="btn-primary">
+      <span>추천 시작하기</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <div class="hero-stats">
+      <div class="stat"><strong>10+</strong><span>등록 기기</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>4개</strong><span>선택 항목</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>즉시</strong><span>결과 제공</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="phone-mockup">
+      <div class="phone-screen">
+        <div class="screen-line"></div>
+        <div class="screen-line short"></div>
+        <div class="screen-line"></div>
+        <div class="screen-bar"></div>
+        <div class="screen-line short"></div>
+        <div class="screen-line"></div>
+      </div>
+    </div>
+    <div class="orbit orbit-1"></div>
+    <div class="orbit orbit-2"></div>
+    <div class="dot dot-1"></div>
+    <div class="dot dot-2"></div>
+    <div class="dot dot-3"></div>
+  </div>
+</section>
+
+<section class="how-section">
+  <div class="section-inner">
+    <h2 class="section-title">사용 방법</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>설문 응답</h3>
+        <p>예산, 사용 목적, 선호 OS, 중요 기능을 선택합니다.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>자동 분석</h3>
+        <p>가중치 알고리즘이 수백 가지 조합을 즉시 계산합니다.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>결과 확인</h3>
+        <p>추천 순위 TOP 3와 추천 이유를 고객에게 보여주세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

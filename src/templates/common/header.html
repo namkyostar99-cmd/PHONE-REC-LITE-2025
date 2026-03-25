@@ -1,0 +1,12 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">Phone<em>Match</em></span>
+    </a>
+    <nav class="header-nav">
+      <a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">홈</a>
+      <a href="/survey" class="nav-link {% if request.path == '/survey' %}active{% endif %}">추천 시작</a>
+    </nav>
+  </div>
+</header>
